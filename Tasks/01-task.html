@@ -1,37 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task 01</title>
-    <style>
-        #colorOutput {
-            width: 600px;
-            height: 600px;
-        }
-    </style>
+<meta charset="UTF-8">
+<title>Train Booking</title>
+<style>
+    body {
+        font-family: Arial;
+        padding: 20px;
+    }
+    .block { 
+        border: 1px solid #ccc; 
+        padding: 15px; 
+        margin-top: 20px;
+        display: none; 
+    }
+    .seats button {
+        margin: 3px;
+        padding: 5px 10px;
+    }
+    table {
+        border-collapse: collapse;
+        margin-top: 10px;
+        width: 350px;
+    }
+    table, td, th {
+        border: 1px solid #444;
+        padding: 5px;
+    }
+</style>
 </head>
 
 <body>
-    <div id="colorOutput">
-    </div>
 
-    <script>
-       let colorDiv = document.querySelector("#colorOutput");
+<h3>Train ticket booking</h3>
 
-document.addEventListener("keydown", function(event) {
-    if (event.key === "G" || event.key === "g") {
-        colorDiv.style.backgroundColor = "green";
-    } else if (event.key === "R" || event.key === "r") {
-        colorDiv.style.backgroundColor = "red";
-    } else if (event.key === "B" || event.key === "b") {
-        colorDiv.style.backgroundColor = "blue";
+<label>Direction:</label>
+<select id="direction">
+    <option>Odessa - Lviv</option>
+    <option>Kiev - Lviv</option>
+</select>
+
+<label>Date:</label>
+<input type="date" id="date">
+
+<button id="searchBtn">Search</button>
+
+<div id="seatsBlock" class="block">
+    <h4>Select seats:</h4>
+    <div class="seats" id="seatsContainer"></div>
+
+    <p>Total price: <span id="price">0</span>$</p>
+    <button id="bookBtn">Book</button>
+</div>
+
+
+<div id="ticketsBlock" class="block">
+    <h4>My tickets:</h4>
+    <table id="ticketsTable">
+        <tr><th>Direction</th><th>Date</th><th>Seat</th></tr>
+    </table>
+</div>
+
+<script>
+let bookedTickets = []; 
+const seatPrice = 12;  
+
+document.getElementById("searchBtn").onclick = () => {
+    const seats = document.getElementById("seatsContainer");
+    seats.innerHTML = "";
+
+    for (let i = 1; i <= 20; i++) {
+        const btn = document.createElement("button");
+        btn.textContent = i;
+
+        btn.onclick = () => {
+            btn.classList.toggle("selected");
+            updatePrice();
+        };
+
+        seats.appendChild(btn);
     }
-});
 
-    </script>
+  
+    document.getElementById("seatsBlock").style.display = "block";
+};
+
+function updatePrice() {
+    const selected = document.querySelectorAll(".selected");
+    document.getElementById("price").textContent = selected.length * seatPrice;
+}
+
+document.getElementById("bookBtn").onclick = () => {
+    const dir = document.getElementById("direction").value;
+    const date = document.getElementById("date").value;
+    const selectedSeats = document.querySelectorAll(".selected");
+
+    selectedSeats.forEach(btn => {
+        bookedTickets.push({
+            direction: dir,
+            date: date,
+            seat: btn.textContent
+        });
+    });
+
+    showTickets();
+
+    document.getElementById("ticketsBlock").style.display = "block";
+};
+
+</script>
+
 </body>
-
 </html>
